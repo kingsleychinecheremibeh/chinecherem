@@ -18,7 +18,7 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <button
       onClick={copy}
-      className="group inline-flex items-center gap-3 border-b border-line pb-1 font-serif text-3xl transition-colors hover:border-accent sm:text-5xl"
+      className="group inline-flex items-center gap-3 border-b border-line pb-1 text-xl font-bold transition-colors hover:border-accent sm:text-2xl"
     >
       <span className="break-all text-left">{email}</span>
       <span className="font-mono text-xs text-muted group-hover:text-accent" aria-live="polite">

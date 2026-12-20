@@ -12,21 +12,23 @@ import { NextResponse, connection } from "next/server";
 // and PUBLIC_STATS_ENABLED=true there.
 
 export type LiveStat = { label: string; value: string };
-export type LiveFeed = { up: boolean; checkedAt: string; stats: LiveStat[] };
+/** up: null when the site was too slow to answer in time (shown as no status, never as "down"). */
+export type LiveFeed = { up: boolean | null; checkedAt: string; stats: LiveStat[] };
 export type LiveFeeds = Record<"wivanta" | "tecbridge", LiveFeed>;
 
 const TIMEOUT_MS = 8_000;
+const STATUS_TIMEOUT_MS = 15_000; // some client hosts are slow; slow is not down
 const NUMBERS_CACHE_MS = 10 * 60_000; // visitor and user counts move slowly
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const on = (name: string) => process.env[name] === "on";
 
-async function isUp(url: string) {
+async function isUp(url: string): Promise<boolean | null> {
   try {
-    const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(STATUS_TIMEOUT_MS) });
     return res.ok;
-  } catch {
-    return false;
+  } catch (error) {
+    return error instanceof DOMException && error.name === "TimeoutError" ? null : false;
   }
 }
 
@@ -73,8 +75,8 @@ async function visitors(zone: string | undefined): Promise<LiveStat[]> {
   const uniques = days.reduce((n, d) => n + (d.uniq?.uniques ?? 0), 0);
   const views = days.reduce((n, d) => n + (d.sum?.pageViews ?? 0), 0);
   return [
-    { label: "Visitors · 30 days", value: fmt(uniques) },
-    { label: "Page views · 30 days", value: fmt(views) },
+    { label: "visitors this month", value: fmt(uniques) },
+    { label: "page views", value: fmt(views) },
   ];
 }
 
@@ -88,9 +90,9 @@ async function wivantaTotals(): Promise<LiveStat[]> {
   if (!res.ok) return []; // 404 until the endpoint is deployed and switched on
   const s = (await res.json()) as Partial<WivantaStats>;
   const out: LiveStat[] = [];
-  if (typeof s.businesses === "number") out.push({ label: "Businesses", value: fmt(s.businesses) });
-  if (typeof s.users === "number") out.push({ label: "Users", value: fmt(s.users) });
-  if (typeof s.reports === "number") out.push({ label: "AI reports", value: fmt(s.reports) });
+  if (typeof s.businesses === "number") out.push({ label: "businesses", value: fmt(s.businesses) });
+  if (typeof s.users === "number") out.push({ label: "users", value: fmt(s.users) });
+  if (typeof s.reports === "number") out.push({ label: "reports", value: fmt(s.reports) });
   return out;
 }
 

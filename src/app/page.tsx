@@ -16,7 +16,7 @@ export default function Home() {
     <div className="mx-auto max-w-xl px-6">
       <header className="flex items-center justify-between py-6 font-mono text-xs text-muted">
         <a href="#main" className="text-sm text-foreground">
-          {site.name.toLowerCase()}.dev
+          {site.name.toLowerCase()}
         </a>
         <ThemeToggle />
       </header>

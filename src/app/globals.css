@@ -25,9 +25,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-card: var(--card);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-nunito);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-serif);
 }
 
 html {
@@ -37,7 +36,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
   transition: background 0.3s, color 0.3s;
 }
 
@@ -61,6 +60,11 @@ body::before {
   mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
 }
 
+/* Theme toggle shows the theme you'd switch to. */
+.theme-label-light { display: none; }
+:root[data-theme="light"] .theme-label-light { display: inline; }
+:root[data-theme="light"] .theme-label-dark { display: none; }
+
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -71,16 +75,6 @@ body::before {
   transform: none;
 }
 
-@keyframes flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-.flow-line {
-  stroke-dasharray: 4 8;
-  animation: flow 1.2s linear infinite;
-}
-
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
@@ -89,8 +83,22 @@ body::before {
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+.now-playing::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .flow-line, .pulse-dot { animation: none; }
+  .pulse-dot, .eq-bar { animation: none; }
   html { scroll-behavior: auto; }
 }

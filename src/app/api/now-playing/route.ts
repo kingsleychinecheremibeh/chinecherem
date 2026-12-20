@@ -11,7 +11,7 @@ type SpotifyTrack = {
   name: string;
   artists: { name: string }[];
   external_urls: { spotify: string };
-  album: { images: { url: string }[] };
+  album: { name: string; images: { url: string }[] };
 };
 
 async function getAccessToken() {
@@ -36,8 +36,9 @@ function shape(t: SpotifyTrack, isPlaying: boolean) {
     isPlaying,
     title: t.name,
     artist: t.artists.map((a) => a.name).join(", "),
+    album: t.album.name,
     url: t.external_urls.spotify,
-    cover: t.album.images.at(-1)?.url,
+    cover: t.album.images[0]?.url, // largest, for the popup
   };
 }
 

@@ -37,10 +37,41 @@ export type Project = {
   points: string[];
   stack: string[];
   href?: string;
-  confidential?: boolean;
+  /** Show a live feed from the running site (see src/app/api/live). */
+  live?: "wivanta" | "tecbridge";
 };
 
 export const projects: Project[] = [
+  {
+    title: "Wivanta",
+    kind: "Client work · AI marketing intelligence platform · Live",
+    summary:
+      "Marketing intelligence for growing businesses in Nigeria. A business answers a few questions and gets a health score, a budget split, competitor and market research, leads, matched creators and a 30-day growth plan, with AI doing the research and the writing.",
+    points: [
+      "Separate API and worker processes: BullMQ runs AI reports, voice briefings, Paystack webhook retries, renewals and weekly briefings",
+      "Paystack plans and wallet in dollars or Naira, with refunds, disputes and a referral programme",
+      "Staff console with AI cost per workspace, failed-job retry, an audit log and a health view of every dependency",
+      "Runs on a VPS behind Cloudflare with Dokploy; end-to-end tests try every API route as a customer without access",
+    ],
+    stack: ["NestJS", "Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Redis", "BullMQ", "OpenAI", "Paystack", "Docker", "Cloudflare"],
+    href: "https://wivanta.africa",
+    live: "wivanta",
+  },
+  {
+    title: "Tec-Bridge Academy",
+    kind: "Client work · Course enrolment and payments · Live",
+    summary:
+      "Website, student registration, online payments and an admin dashboard for a tech training academy.",
+    points: [
+      "The server sets every price and applies each payment exactly once, whichever of callback or webhook arrives first",
+      "Students are emailed their batch's group link and a PDF receipt as soon as payment clears",
+      "Admin roles, coupons, CSV export and an audit log with before and after values for every change",
+      "Shared Zod schemas across a Next.js and NestJS monorepo; tested and deployed by GitHub Actions",
+    ],
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Drizzle", "Zod", "Resend", "GitHub Actions"],
+    href: "https://tecbridgeafrica.com",
+    live: "tecbridge",
+  },
   {
     title: "Shoppe",
     kind: "Full-stack e-commerce platform",
@@ -65,20 +96,6 @@ export const projects: Project[] = [
       "Redis caching to reduce database load; Jest and Supertest backend tests",
     ],
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Prisma", "Redis", "AWS S3", "Stripe", "Paystack"],
-  },
-  {
-    title: "AI-assisted marketing intelligence platform",
-    kind: "Client work, under NDA",
-    summary:
-      "A platform combining business data, intelligence gathering, AI-assisted analysis, campaign recommendations and marketing execution workflows. Client details are confidential.",
-    points: [
-      "Backend architecture and database design",
-      "Frontend engineering",
-      "API and AI integrations",
-      "Infrastructure and performance optimisation",
-    ],
-    stack: [], // stack not confirmed for this project, so none is listed
-    confidential: true,
   },
   {
     title: "QueueFlow",

@@ -2,6 +2,7 @@ import { Reveal } from "@/components/Reveal";
 import { CopyEmail } from "@/components/CopyEmail";
 import { NowPlaying } from "@/components/NowPlaying";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { LiveFeed } from "@/components/LiveFeed";
 import { site, about, projects, stack, principles, services, education } from "@/lib/site";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -78,6 +79,7 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
+                  {p.live && <LiveFeed id={p.live} />}
                   {p.stack.length > 0 && (
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {p.stack.map((s) => (

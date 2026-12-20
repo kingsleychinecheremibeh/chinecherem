@@ -34,6 +34,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Room for the sticky header when jumping to a section. */
+section[id], #main {
+  scroll-margin-top: 4.5rem;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -60,6 +65,11 @@ body::before {
   opacity: 0.35;
   mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
 }
+
+/* Theme toggle shows the theme you'd switch to. */
+.theme-label-light { display: none; }
+:root[data-theme="light"] .theme-label-light { display: inline; }
+:root[data-theme="light"] .theme-label-dark { display: none; }
 
 .reveal {
   opacity: 0;

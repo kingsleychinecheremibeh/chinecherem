@@ -3,6 +3,7 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { NowPlaying } from "@/components/NowPlaying";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { LiveFeed } from "@/components/LiveFeed";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { site, about, projects, stack, principles, services, education } from "@/lib/site";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -14,19 +15,29 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
-        <span className="font-mono text-sm">{site.name.toLowerCase()}.dev</span>
-        <nav className="flex items-center gap-6 font-mono text-xs text-muted">
-          <a href="#work" className="transition-colors hover:text-foreground">work</a>
-          <a href="#stack" className="transition-colors hover:text-foreground">stack</a>
-          <a href="#contact" className="transition-colors hover:text-foreground">contact</a>
-        </nav>
+      <header className="sticky top-0 z-20 border-b border-line/60 bg-background/80 backdrop-blur">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
+          <a href="#main" className="font-mono text-sm">{site.name.toLowerCase()}.dev</a>
+          <nav className="flex items-center gap-5 font-mono text-xs text-muted sm:gap-6">
+            <a href="#work" className="transition-colors hover:text-foreground">work</a>
+            <a href="#stack" className="transition-colors hover:text-foreground">stack</a>
+            <a href="#contact" className="transition-colors hover:text-foreground">contact</a>
+            <span className="h-3 w-px bg-line" aria-hidden />
+            <ThemeToggle />
+          </nav>
+        </div>
       </header>
 
       <main id="main" className="mx-auto max-w-3xl px-6 pb-24">
         {/* Hero */}
         <section className="pb-24 pt-20 sm:pt-28">
           <Reveal>
+            {site.available && (
+              <p className="mb-6 flex items-center gap-2 font-mono text-xs text-muted">
+                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
+                Available for work · {site.location}
+              </p>
+            )}
             <h1 className="font-serif text-6xl leading-[1.02] tracking-tight sm:text-8xl">
               {site.name}.
             </h1>
@@ -105,11 +116,7 @@ export default function Home() {
             {stack.map((g) => (
               <Reveal key={g.group}>
                 <h3 className="mb-3 font-mono text-xs text-accent">{g.group}</h3>
-                <ul className="space-y-1.5 text-sm">
-                  {g.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
+                <p className="text-sm leading-relaxed">{g.items.join(" · ")}</p>
               </Reveal>
             ))}
           </div>
@@ -167,8 +174,15 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mx-auto max-w-3xl border-t border-line px-6 py-8 font-mono text-xs text-muted">
-        © {site.fullName}
+      <footer className="mx-auto max-w-3xl px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8 font-mono text-xs text-muted">
+          <span>© {site.fullName}</span>
+          <span className="flex gap-5">
+            <a href={site.links.github} target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
+            <a href={site.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
+            <a href="#main" className="hover:text-foreground">Back to top ↑</a>
+          </span>
+        </div>
       </footer>
     </>
   );

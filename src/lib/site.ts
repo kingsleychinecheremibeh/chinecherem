@@ -17,6 +17,7 @@ export const site = {
     "Chinecherem is a full-stack software engineer with a backend focus, building scalable, production-ready systems with Node.js, NestJS, PostgreSQL, Redis and Next.js.",
   email: "kingsleyibeh363@gmail.com",
   available: true,
+  location: "Lagos (WAT)",
   links: {
     github: "https://github.com/kingsleychinecheremibeh",
     linkedin: "https://www.linkedin.com/in/kingsley-ibeh-930a073a6",
